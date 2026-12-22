@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "@fontsource/hedvig-letters-serif/latin-400.css";
+@import "@fontsource/hedvig-letters-serif/latin-ext-400.css";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+  --font-sans: "Hanken Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Hedvig Letters Serif", Georgia, serif;
+
+  --color-forest: #12291f;
+  --color-forest-2: #1a3a2b;
+  --color-pine: #1f5139;
+  --color-moss: #2e7d4f;
+  --color-sage: #a9bfa4;
+  --color-sage-soft: #dfe7d8;
+  --color-paper: #f6f3ea;
+  --color-card: #fffdf8;
+  --color-sand: #ebe3d2;
+  --color-line: #ded6c4;
+  --color-bark: #6b4a2e;
+  --color-honey: #e0a13a;
+  --color-ink: #20271f;
+  --color-soft: #5a6357;
+  --color-danger: #a8322a;
+
+  /* Chart colours follow the recovery action everywhere. */
+  --color-reuse: #2e7d4f;
+  --color-sell: #d08a1d;
+  --color-exchange: #3f78b0;
+  --color-recycle: #a8483a;
+
+  --shadow-card: 0 1px 2px rgb(48 38 20 / 0.05), 0 8px 24px -14px rgb(48 38 20 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(48 38 20 / 0.06), 0 22px 44px -20px rgb(48 38 20 / 0.38);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-sweep: sweep 1.5s ease-in-out infinite alternate;
+  --animate-pop: pop 0.18s ease-out both;
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes sweep { from { top: 0; } to { top: 100%; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.97); } }
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-moss); outline-offset: 2px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img { max-width: 100%; }
+}
+
+@utility tnum { font-variant-numeric: tabular-nums; }
+
+/* Growth-ring texture, drawn as one SVG so it stays light. */
+.rings {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' fill='none' stroke='%23dfe7d8' stroke-opacity='.09'%3E%3Cellipse cx='450' cy='450' rx='40' ry='34'/%3E%3Cellipse cx='452' cy='448' rx='78' ry='70'/%3E%3Cellipse cx='455' cy='447' rx='108' ry='99' stroke-width='2'/%3E%3Cellipse cx='456' cy='445' rx='150' ry='139'/%3E%3Cellipse cx='459' cy='444' rx='182' ry='172' stroke-width='3'/%3E%3Cellipse cx='460' cy='442' rx='228' ry='214'/%3E%3Cellipse cx='463' cy='441' rx='262' ry='250' stroke-width='2'/%3E%3Cellipse cx='464' cy='440' rx='312' ry='297'/%3E%3Cellipse cx='466' cy='438' rx='350' ry='336' stroke-width='3'/%3E%3Cellipse cx='468' cy='437' rx='405' ry='390'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+}
+
+.draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 0.9s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
