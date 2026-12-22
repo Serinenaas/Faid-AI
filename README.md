@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FAÏD AI: give wood waste a second life
 
 FAÏD AI finds wood leftovers in a photo, helps the user confirm what they are, and connects each piece with an order, a buyer or a workshop that can use it. This MVP covers wood only.
@@ -139,3 +140,7 @@ A detector trained on local wood photos, cutting optimisation, links with recycl
 ## Licence note
 
 The FastSAM-s weights come from the Ultralytics release files. Ultralytics publishes its code and models under AGPL-3.0, with a paid licence as the alternative. That suits a hackathon demo, but check it before you sell the product. The OpenCV baseline works without the model.
+=======
+# Faid-AI
+FAÏD AI is an intelligent wood waste recovery platform that helps individuals, carpentry workshops, furniture manufacturers, and businesses identify unused wood materials and discover opportunities to reuse, sell, exchange, or recycle them.
+>>>>>>> 79b17dd50437da0bb7e1c4bbd247cd55c49b49bf
