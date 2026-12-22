@@ -1,0 +1,2 @@
+{ "name": "FAÏD AI", "short_name": "FAÏD AI", "description": "Give workshop waste a second life.", "start_url": "/app", "display": "standalone", "orientation": "portrait", "background_color": "#12291f", "theme_color": "#12291f",
+  "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }] }
